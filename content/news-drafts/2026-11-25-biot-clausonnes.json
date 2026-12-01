@@ -30,7 +30,7 @@
     "author": "Stephan Morawski",
     "rightsConfirmed": true,
     "license": "Author supplied own photos for this editorial use; no visible credit or caption at his explicit request.",
-    "assetStatus": "Six JPEG full-resolution derivatives rebuilt and SHA256 verified; two Git blobs created with matching Git object SHA and staged in the draft branch (04 salon, 06 cuisine). Four photos still pending; no review pack sent."
+    "assetStatus": "All six full-resolution JPEGs included in this branch and SHA256-verified against the editorial asset register. The four supplied JPEGs complete the unchanged salon and kitchen photographs without recropping or re-encoding."
   },
   "assets": [
     {
@@ -53,7 +53,8 @@
         "sha256": "11e4eedbb05c5bb882f1d1af13575c813d09c184642de492fdc248193a99fba4",
         "bytes": 704150,
         "decoded": true,
-        "repositoryUploaded": false
+        "repositoryUploaded": true,
+        "gitBlobSha": "43f347e0bbf2ac1c6660ca78dbc002aa8a1555aa"
       }
     },
     {
@@ -76,7 +77,8 @@
         "sha256": "7923287131d4f954bd6861e89f2dffcf26b773b25045d1d4b454f7e18eba89cf",
         "bytes": 742776,
         "decoded": true,
-        "repositoryUploaded": false
+        "repositoryUploaded": true,
+        "gitBlobSha": "61711d5836ca71f8ed0e729f7a2d1b4cac6d6c71"
       }
     },
     {
@@ -99,7 +101,8 @@
         "sha256": "ddbab04b1a7157a026b7563f6a4f82c1dd728b7479e7eebd1ed6e53b471ed748",
         "bytes": 687649,
         "decoded": true,
-        "repositoryUploaded": false
+        "repositoryUploaded": true,
+        "gitBlobSha": "747daf6f8859ae7a1d8db05c814b7d57d06b4d1c"
       }
     },
     {
@@ -146,7 +149,8 @@
         "sha256": "6e1f6f532eb3d39f09f53b81e0af21c41f3611fcdeab2053f5b9194accff0051",
         "bytes": 298477,
         "decoded": true,
-        "repositoryUploaded": false
+        "repositoryUploaded": true,
+        "gitBlobSha": "dc359223fd236e5f8fc07d28f8281c90354d4b76"
       }
     },
     {
@@ -224,11 +228,13 @@
     }
   },
   "idempotencyKey": "caa-2026-11-25-biot-clausonnes|preparing|v1",
-  "nextAction": "Complete transfer of four remaining verified JPEGs via an authorized supported binary upload; verify all six repository bytes, then activate isolated review, QA, and canonical Preview before sending V1 for approval. Do not merge or send competing selection.",
+  "nextAction": "Verify the exact Preview commit in FR/EN on desktop/mobile, then obtain explicit approval from Stephan for that tested version. Keep status draft; do not merge or publish.",
   "technicalCheckpoint": {
-    "status": "preparing",
-    "date": "2026-11-24",
-    "gallery": "Opt-in no visible credit and no crop, preserves existing articles",
-    "binaryTransfer": "2026-11-25: chunked transfer successfully created two verified Git blobs. Further transfer was blocked by a tool safety check. No bypass or substitute. Preserve draft status."
+    "status": "preview_qa_pending",
+    "date": "2026-12-01",
+    "gallery": "Opt-in no visible credit and no crop; original six JPEG byte hashes verified",
+    "binaryTransfer": "Four supplied JPEGs complete the six repository assets. Git blob hashes and SHA256 values verified; exact Preview rendering remains to be checked.",
+    "preview": "Direct article preview is restricted to VERCEL_ENV=preview and the matching previewBranch. Drafts remain excluded from public news lists and sitemap, with noindex/nofollow and no Article JSON-LD.",
+    "approval": "Not received for this version. publicationAuthorized=false; approvalReceived=false."
   }
 }
