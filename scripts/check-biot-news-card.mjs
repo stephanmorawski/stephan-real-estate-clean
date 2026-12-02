@@ -7,7 +7,7 @@ const slug = '2026-11-25-biot-domaine-des-clausonnes';
 const asset = '/news/villa-biot-01-villa-piscine.jpg';
 const expected = process.env.EXPECTED_SHA;
 const output = 'artifacts/post-production/biot-news-card';
-const sizes = [[390, 844], [768, 1024], [1024, 768], [1280, 900], [1440, 900], [1920, 1080]];
+const sizes = [[390, 844], [768, 1024], [1024, 768], [1199, 900], [1200, 900], [1280, 900], [1440, 900], [1920, 1080]];
 await fs.mkdir(output, { recursive: true });
 const report = [];
 const failures = [];
@@ -44,6 +44,7 @@ try {
           fit, width: bounds.width, height: bounds.height,
           naturalRatio: img.naturalWidth / img.naturalHeight,
           bottomGap: row.bottom - bounds.bottom,
+          copyOverlap: bounds.right - text.left,
           stacked: text.top >= media.getBoundingClientRect().bottom - 2,
           overflow: document.documentElement.scrollWidth - innerWidth,
           lostWidth: 1 - bounds.width / (scale * img.naturalWidth),
@@ -54,8 +55,9 @@ try {
       report.push({ label, ...metrics });
       assert(metrics.overflow <= 2, 'horizontal overflow');
       assert.equal(metrics.fit, 'cover');
-      if (width >= 1024) {
+      if (width >= 1200) {
         assert(!metrics.stacked, 'desktop should show the image beside the article text');
+        assert(Math.abs(metrics.copyOverlap) < 2, 'photo must end at the text column, without overlapping it');
         assert(Math.abs(metrics.bottomGap) < 2, `blank band below the photo: ${metrics.bottomGap}px`);
         assert(Math.max(metrics.lostWidth, metrics.lostHeight) < 0.13, 'the panorama is excessively cropped');
       } else {
