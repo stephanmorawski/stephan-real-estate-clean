@@ -38,21 +38,36 @@ export default async function NewsPage({ params }) {
       </p>
 
       <div className="mt-10 grid gap-6">
-        {items.map((item) => (
+        {items.map((item) => {
+          const isBiotPanorama = item.slug === '2026-11-25-biot-domaine-des-clausonnes'
+            && item.image === '/news/villa-biot-01-villa-piscine.jpg';
+          const isValbonnePortrait = item.slug === '2026-11-23-valbonne-noel-maison-famille';
+          const keepImageNatural = (item.imageLayout === 'contain' && item.slug !== '2026-11-11-antibes-garoupe-plage-publique')
+            || item.image === '/news/partenariat-financement-2026-10-17-fr.png'
+            || item.image === '/news/partenariat-financement-2026-10-17-en.png'
+            || item.image === '/news/2026-10-27-maggie-google.png';
+
+          return (
           <article key={item.id} className="card-luxe overflow-hidden">
-            <div className="grid gap-0 md:grid-cols-[320px_1fr]">
-              <div className={item.slug === '2026-11-23-valbonne-noel-maison-famille' ? 'aspect-[3/4] self-start overflow-hidden bg-zinc-100' : ((item.imageLayout === 'contain' && item.slug !== '2026-11-11-antibes-garoupe-plage-publique') || item.image === '/news/partenariat-financement-2026-10-17-fr.png' || item.image === '/news/partenariat-financement-2026-10-17-en.png' || item.image === '/news/2026-10-27-maggie-google.png') ? 'self-start bg-white' : 'bg-zinc-100'}>
+            <div className={isBiotPanorama
+              ? 'grid gap-0 min-[1200px]:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]'
+              : 'grid gap-0 md:grid-cols-[320px_1fr]'}>
+              <div className={isBiotPanorama
+                ? 'self-start bg-white min-[1200px]:relative min-[1200px]:w-full min-[1200px]:self-stretch min-[1200px]:overflow-hidden min-[1200px]:before:block min-[1200px]:before:aspect-[1887/1060]'
+                : isValbonnePortrait ? 'aspect-[3/4] self-start overflow-hidden bg-zinc-100' : keepImageNatural ? 'self-start bg-white' : 'bg-zinc-100'}>
                 {item.image ? (
                   <img
                     src={item.image}
                     alt={item.title}
-                    className={item.slug === '2026-11-23-valbonne-noel-maison-famille' ? 'block h-full w-full object-cover' : ((item.imageLayout === 'contain' && item.slug !== '2026-11-11-antibes-garoupe-plage-publique') || item.image === '/news/partenariat-financement-2026-10-17-fr.png' || item.image === '/news/partenariat-financement-2026-10-17-en.png' || item.image === '/news/2026-10-27-maggie-google.png') ? (item.slug === '2026-11-25-biot-domaine-des-clausonnes' && item.image === '/news/villa-biot-01-villa-piscine.jpg' ? 'block h-auto w-full bg-white object-cover' : 'block h-auto w-full bg-white') : 'h-full w-full object-cover'}
+                    className={isBiotPanorama
+                      ? 'block h-auto w-full bg-white object-cover min-[1200px]:absolute min-[1200px]:inset-0 min-[1200px]:h-full'
+                      : isValbonnePortrait ? 'block h-full w-full object-cover' : keepImageNatural ? 'block h-auto w-full bg-white' : 'h-full w-full object-cover'}
                     style={item.slug === '2026-10-29-biot-village-art-nature' ? { objectPosition: '85% center' } : undefined}
                   />
                 ) : null}
               </div>
 
-              <div className="p-8">
+              <div className={isBiotPanorama ? 'p-8 min-[1200px]:self-center min-[1200px]:p-6 xl:p-8' : 'p-8'}>
                 <div className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C6A46C]">
                   {item.source}
                 </div>
@@ -91,7 +106,8 @@ export default async function NewsPage({ params }) {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </main>
   );
