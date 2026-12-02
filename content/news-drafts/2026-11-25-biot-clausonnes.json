@@ -1,7 +1,7 @@
 {
   "cycleId": "caa-2026-11-25-biot-clausonnes",
   "version": 1,
-  "workflowStatus": "preparing",
+  "workflowStatus": "approval_received",
   "plannedPublicationDate": "2026-11-25",
   "sourceChannel": "outlook",
   "sourceReceivedAt": "2026-11-24T13:44:09Z",
@@ -9,8 +9,8 @@
   "selectionMode": "direct editorial selection by authorized approver",
   "choiceReceived": true,
   "preparationAuthorized": true,
-  "publicationAuthorized": false,
-  "approvalReceived": false,
+  "publicationAuthorized": true,
+  "approvalReceived": true,
   "approvalRequiredAfterChoice": true,
   "replyEvidence": {
     "status": "verified_in_sent_items",
@@ -227,14 +227,20 @@
       "en": "✦ EXCLUSIVE LISTING | BIOT – DOMAINE DES CLAUSONNES ✦\nProvençal charm and spectacular panoramic sea and village views in a prestigious gated domain.\n◆ Spacious terrace with swimming pool\n◆ 3 bedrooms with private bathrooms\n◆ Potential fourth bedroom or office\n◆ Large garage and ample parking\n📍 Minutes from Sophia Antipolis, the coast and Nice Airport.\n✨ Experience the French Riviera lifestyle.\n⟶ DM me for a private viewing.\nStephan Morawski | Côte d'Azur Agency\nEnergy rating: D (223) – GES: D (48).\nEstimated annual energy costs: €3,320–€4,540.\nAgency fees payable by the seller.\n125 lots – No ongoing legal proceedings.\nInformation on the risks to which this property is exposed is available on www.georisques.gouv.fr.\n#Biot #DomaineDesClausonnes #ExclusiveListing #SeaView #FrenchRiviera #LuxuryRealEstate #CotedAzurAgency"
     }
   },
-  "idempotencyKey": "caa-2026-11-25-biot-clausonnes|preparing|v1",
-  "nextAction": "Verify the exact Preview commit in FR/EN on desktop/mobile, then obtain explicit approval from Stephan for that tested version. Keep status draft; do not merge or publish.",
+  "idempotencyKey": "caa-2026-11-25-biot-clausonnes|approval_received|v1",
+  "nextAction": "Release only the approved V1 after the production candidate passes preflight. Verify the canonical deployment and production QA before marking published.",
   "technicalCheckpoint": {
-    "status": "preview_qa_pending",
-    "date": "2026-12-01",
+    "status": "approval_received",
+    "date": "2026-12-02",
     "gallery": "Opt-in no visible credit and no crop; original six JPEG byte hashes verified",
-    "binaryTransfer": "Four supplied JPEGs complete the six repository assets. Git blob hashes and SHA256 values verified; exact Preview rendering remains to be checked.",
-    "preview": "Direct article preview is restricted to VERCEL_ENV=preview and the matching previewBranch. Drafts remain excluded from public news lists and sitemap, with noindex/nofollow and no Article JSON-LD.",
-    "approval": "Not received for this version. publicationAuthorized=false; approvalReceived=false."
+    "binaryTransfer": "All six approved JPEGs are retained byte-for-byte, with their original repository blob and SHA-256 values.",
+    "preview": "The exact approved draft was reviewed in the protected Preview. The release does not carry any draft-preview behavior.",
+    "approval": "Explicit approval verified for V1 on the exact approved commit."
+  },
+  "approvalEvidence": {
+    "status": "verified_explicit_approval",
+    "approvedAt": "2026-12-02T08:51:15Z",
+    "approvedVersion": 1,
+    "approvedCommitSha": "c2daf3c2c839ca195e24c05169660af9152f6d75"
   }
 }

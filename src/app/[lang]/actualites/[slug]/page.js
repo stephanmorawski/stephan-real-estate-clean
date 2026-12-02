@@ -53,7 +53,7 @@ export async function generateMetadata({ params }) {
     });
   }
 
-  const metadata = buildPageMetadata({
+  return buildPageMetadata({
     title: `${article.title} | Côte d’Azur Agency`,
     description: truncateText(article.excerpt || article.title, 160),
     lang,
@@ -62,9 +62,6 @@ export async function generateMetadata({ params }) {
     imageWidth: article.imageWidth || 1200,
     imageHeight: article.imageHeight || 630
   });
-  return article.status === 'draft'
-    ? { ...metadata, robots: { index: false, follow: false } }
-    : metadata;
 }
 
 export default async function NewsDetailPage({ params }) {
@@ -76,7 +73,7 @@ export default async function NewsDetailPage({ params }) {
 
   return (
     <main className="container py-16">
-      {article.status === 'published' ? <NewsJsonLd article={article} lang={lang} /> : null}
+      <NewsJsonLd article={article} lang={lang} />
 
       <article className="mx-auto max-w-4xl">
         <div className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C6A46C]">

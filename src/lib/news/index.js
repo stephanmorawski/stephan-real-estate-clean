@@ -52,12 +52,7 @@ export async function getNewsBySlug(slug, lang = 'fr') {
   const item = generatedNews.find((candidate) => candidate.slug === slug);
   if (!item) return null;
   const post = normalizePost(item, lang);
-  const isDraftPreview = post.status === 'draft'
-    && typeof item.entry.previewBranch === 'string'
-    && item.entry.previewBranch.length > 0
-    && process.env.VERCEL_ENV === 'preview'
-    && process.env.VERCEL_GIT_COMMIT_REF === item.entry.previewBranch;
-  return post.status === 'published' || isDraftPreview ? post : null;
+  return post.status === 'published' ? post : null;
 }
 
 export async function getAllNewsSlugs() {
