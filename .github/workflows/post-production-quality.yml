@@ -10,6 +10,7 @@ on:
       - 'src/**'
       - 'scripts/check-production.mjs'
       - 'scripts/check-property-cards.mjs'
+      - 'scripts/check-biot-news-card.mjs'
       - 'scripts/serve-qa-property-fixture.mjs'
       - 'scripts/generate-news-index.mjs'
       - '.github/workflows/post-production-quality.yml'
@@ -23,9 +24,11 @@ on:
       - '.github/workflows/post-production-quality.yml'
       - 'scripts/check-production.mjs'
       - 'scripts/check-property-cards.mjs'
+      - 'scripts/check-biot-news-card.mjs'
       - 'scripts/serve-qa-property-fixture.mjs'
       - 'src/components/Header.js'
       - 'src/app/[lang]/vente/**'
+      - 'src/app/[lang]/actualites/page.js'
   deployment_status:
   workflow_dispatch:
     inputs:
@@ -112,6 +115,12 @@ jobs:
           SITE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:4173' || inputs.url || 'https://www.cotedazuragency.com' }}
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || inputs.expected_sha || github.event.deployment.sha || github.sha }}
         run: node scripts/check-property-cards.mjs
+      - name: Verify Biot news card geometry and capture both languages
+        if: ${{ !cancelled() }}
+        env:
+          SITE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:4173' || inputs.url || 'https://www.cotedazuragency.com' }}
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || inputs.expected_sha || github.event.deployment.sha || github.sha }}
+        run: node scripts/check-biot-news-card.mjs
       - name: Upload screenshots and report
         if: always()
         uses: actions/upload-artifact@v4
