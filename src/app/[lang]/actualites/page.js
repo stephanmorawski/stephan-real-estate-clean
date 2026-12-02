@@ -46,7 +46,7 @@ export default async function NewsPage({ params }) {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className={item.slug === '2026-11-23-valbonne-noel-maison-famille' ? 'block h-full w-full object-cover' : ((item.imageLayout === 'contain' && item.slug !== '2026-11-11-antibes-garoupe-plage-publique') || item.image === '/news/partenariat-financement-2026-10-17-fr.png' || item.image === '/news/partenariat-financement-2026-10-17-en.png' || item.image === '/news/2026-10-27-maggie-google.png') ? 'block h-auto w-full bg-white' : 'h-full w-full object-cover'}
+                    className={item.slug === '2026-11-23-valbonne-noel-maison-famille' ? 'block h-full w-full object-cover' : ((item.imageLayout === 'contain' && item.slug !== '2026-11-11-antibes-garoupe-plage-publique') || item.image === '/news/partenariat-financement-2026-10-17-fr.png' || item.image === '/news/partenariat-financement-2026-10-17-en.png' || item.image === '/news/2026-10-27-maggie-google.png') ? (item.slug === '2026-11-25-biot-domaine-des-clausonnes' && item.image === '/news/villa-biot-01-villa-piscine.jpg' ? 'block h-auto w-full bg-white object-cover' : 'block h-auto w-full bg-white') : 'h-full w-full object-cover'}
                     style={item.slug === '2026-10-29-biot-village-art-nature' ? { objectPosition: '85% center' } : undefined}
                   />
                 ) : null}
