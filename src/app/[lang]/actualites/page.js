@@ -50,24 +50,24 @@ export default async function NewsPage({ params }) {
           return (
           <article key={item.id} className="card-luxe overflow-hidden">
             <div className={isBiotPanorama
-              ? 'grid gap-0 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]'
+              ? 'grid gap-0 min-[1200px]:grid-cols-[minmax(0,55fr)_minmax(0,45fr)]'
               : 'grid gap-0 md:grid-cols-[320px_1fr]'}>
               <div className={isBiotPanorama
-                ? 'self-start bg-white lg:relative lg:aspect-[1887/1060] lg:self-stretch lg:overflow-hidden'
+                ? 'self-start bg-white min-[1200px]:relative min-[1200px]:w-full min-[1200px]:self-stretch min-[1200px]:overflow-hidden min-[1200px]:before:block min-[1200px]:before:aspect-[1887/1060]'
                 : isValbonnePortrait ? 'aspect-[3/4] self-start overflow-hidden bg-zinc-100' : keepImageNatural ? 'self-start bg-white' : 'bg-zinc-100'}>
                 {item.image ? (
                   <img
                     src={item.image}
                     alt={item.title}
                     className={isBiotPanorama
-                      ? 'block h-auto w-full bg-white object-cover lg:absolute lg:inset-0 lg:h-full'
+                      ? 'block h-auto w-full bg-white object-cover min-[1200px]:absolute min-[1200px]:inset-0 min-[1200px]:h-full'
                       : isValbonnePortrait ? 'block h-full w-full object-cover' : keepImageNatural ? 'block h-auto w-full bg-white' : 'h-full w-full object-cover'}
                     style={item.slug === '2026-10-29-biot-village-art-nature' ? { objectPosition: '85% center' } : undefined}
                   />
                 ) : null}
               </div>
 
-              <div className={isBiotPanorama ? 'p-8 lg:self-center lg:p-6 xl:p-8' : 'p-8'}>
+              <div className={isBiotPanorama ? 'p-8 min-[1200px]:self-center min-[1200px]:p-6 xl:p-8' : 'p-8'}>
                 <div className="text-xs font-semibold uppercase tracking-[0.24em] text-[#C6A46C]">
                   {item.source}
                 </div>
