@@ -1,1 +1,54 @@
-ewogICJzbHVnIjogIjIwMjYtMTItMTMtcm9xdWVicnVuZS12aWVpbC1vbGl2aWVyIiwKICAicHVibGlzaGVkQXQiOiAiMjAyNi0xMi0xMyIsCiAgInNvdXJjZSI6ICJDw7R0ZSBk4oCZQXp1ciBBZ2VuY3kiLAogICJsaW5rZWRpblVybCI6ICIiLAogICJpbWFnZSI6ICIvbmV3cy8yMDI2LTEyLTEzLXJvcXVlYnJ1bmUtdmllaWwtb2xpdmllci5qcGciLAogICJpbWFnZUxheW91dCI6ICJjb250YWluIiwKICAiaW1hZ2VXaWR0aCI6IDc1MCwKICAiaW1hZ2VIZWlnaHQiOiAxMDAwLAogICJzb3VyY2VzIjogWwogICAgewogICAgICAidXJsIjogImh0dHBzOi8vd3d3Lm1lbnRvbi1yaXZpZXJhLW1lcnZlaWxsZXMuZnIvb2ZmcmVzL29saXZpZXItbWlsbGVuYWlyZS1yb3F1ZWJydW5lLWNhcC1tYXJ0aW4tZnItMzExMDI1Ni8iLAogICAgICAibGFiZWwiOiB7CiAgICAgICAgImZyIjogIk9mZmljZSBkZSB0b3VyaXNtZSBNZW50b24sIFJpdmllcmEgJiBNZXJ2ZWlsbGVzLCAxOCBhdnJpbCAyMDI0IiwKICAgICAgICAiZW4iOiAiTWVudG9uLCBSaXZpZXJhICYgTWVydmVpbGxlcyB0b3VyaXN0IG9mZmljZSwgMTggQXByaWwgMjAyNCIKICAgICAgfQogICAgfSwKICAgIHsKICAgICAgInVybCI6ICJodHRwczovL3d3dy5yb3F1ZWJydW5lLWNhcC1tYXJ0aW4uZnIvZXB1YmxpY2F0aW9ucy8xNjEwNC1zaXRlLW9mZmljaWVsLmh0bT9kb3dubG9hZD01MzUxI3BhZ2U9MTEiLAogICAgICAibGFiZWwiOiB7CiAgICAgICAgImZyIjogIlZpbGxlIGRlIFJvcXVlYnJ1bmUtQ2FwLU1hcnRpbiwgZ3VpZGUgZGUgZMOpY291dmVydGUiLAogICAgICAgICJlbiI6ICJUb3duIG9mIFJvcXVlYnJ1bmUtQ2FwLU1hcnRpbiwgdmlzaXRvciBndWlkZSIKICAgICAgfQogICAgfQogIF0sCiAgImZyIjogewogICAgInRpdGxlIjogIsOAIFJvcXVlYnJ1bmUsIGxlIGTDqXRvdXIgcGFyIGxlIHZpZWlsIG9saXZpZXIiLAogICAgImV4Y2VycHQiOiAiRW4gcXVpdHRhbnQgbGVzIHJ1ZWxsZXMgZGUgUm9xdWVicnVuZS1WaWxsYWdlIMOgIHBpZWQsIG9uIHByZW5kIGxlIGNoZW1pbiBkZSBNZW50b24uIiwKICAgICJpbWFnZUFsdCI6ICJM4oCZb2xpdmllciBhdSBib3JkIGR1IGNoZW1pbiBkZSBNZW50b24sIHBob3RvZ3JhcGhpw6kgZW4gYXZyaWwgMjAxNS4iLAogICAgImltYWdlQ2FwdGlvbiI6ICJM4oCZb2xpdmllciBhdSBib3JkIGR1IGNoZW1pbiBkZSBNZW50b24sIHBob3RvZ3JhcGhpw6kgZW4gYXZyaWwgMjAxNS4iLAogICAgImNvbnRlbnQiOiBbCiAgICAgICJFbiBxdWl0dGFudCBsZXMgcnVlbGxlcyBkZSBSb3F1ZWJydW5lLVZpbGxhZ2Ugw6AgcGllZCwgb24gcHJlbmQgbGUgY2hlbWluIGRlIE1lbnRvbi4gQXUgYm9yZCBkdSBjaGVtaW4sIHVuIG9saXZpZXIgc+KAmWFwcHVpZSBjb250cmUgbGUgbXVyLiBTZXMgdHJvbmNzIHNvdWTDqXMgZXQgY3JldXPDqXMgaW52aXRlbnQgw6Agc+KAmWFycsOqdGVyIHVuIGluc3RhbnQuIERlIHByb2ZpbCwgb24gdm9pdCBjb21tZW50IGxlIGJvaXMgw6lwb3VzZSBsYSBwaWVycmUuIiwKICAgICAgIkF1IGTDqWJ1dCBkdSBYWGUgc2nDqGNsZSwgbOKAmWFyYnJlIMOpdGFpdCBtZW5hY8OpIGTigJlhYmF0dGFnZS4gR2FicmllbCBIYW5vdGF1eCwgcXVpIHLDqXNpZGFpdCDDoCBSb3F1ZWJydW5lLUNhcC1NYXJ0aW4sIGEgYWNoZXTDqSBsYSBwYXJjZWxsZSBwb3VyIGxlIHNhdXZlci4gTGEgY29tbXVuZSBwcmVuZCBkZXB1aXMgc29pbiBkZSBs4oCZb2xpdmllci4iLAogICAgICAiUXVhbmQgb24gdml0IGF1IHZpbGxhZ2UsIGxhIHByb21lbmFkZSB0aWVudCBkYW5zIHVuIGJvdXQgZOKAmWFwcsOocy1taWRpLiBPbiBwZXV0IHkgZW1tZW5lciBxdWVscXXigJl1biBxdWkgdmllbnQgcG91ciBsYSBwcmVtacOocmUgZm9pcywgb3UgeSBwYXNzZXIgc2V1bCBhdmFudCBkZSByZW50cmVyLCBwb3VyIHJlZ2FyZGVyIGNlIG3Dqm1lIHRyb25jIHNvdXMgdW5lIGF1dHJlIGx1bWnDqHJlLiIKICAgIF0KICB9LAogICJlbiI6IHsKICAgICJ0aXRsZSI6ICJBIGRldG91ciBwYXN0IFJvcXVlYnJ1bmXigJlzIG9sZCBvbGl2ZSB0cmVlIiwKICAgICJleGNlcnB0IjogIkxlYXZlIHRoZSBsYW5lcyBvZiBSb3F1ZWJydW5l4oCZcyBvbGQgdmlsbGFnZSBvbiBmb290IGFuZCB0YWtlIHRoZSBDaGVtaW4gZGUgTWVudG9uLiIsCiAgICAiaW1hZ2VBbHQiOiAiVGhlIG9saXZlIHRyZWUgYmVzaWRlIHRoZSBDaGVtaW4gZGUgTWVudG9uLCBwaG90b2dyYXBoZWQgaW4gQXByaWwgMjAxNS4iLAogICAgImltYWdlQ2FwdGlvbiI6ICJUaGUgb2xpdmUgdHJlZSBiZXNpZGUgdGhlIENoZW1pbiBkZSBNZW50b24sIHBob3RvZ3JhcGhlZCBpbiBBcHJpbCAyMDE1LiIsCiAgICAiY29udGVudCI6IFsKICAgICAgIkxlYXZlIHRoZSBsYW5lcyBvZiBSb3F1ZWJydW5l4oCZcyBvbGQgdmlsbGFnZSBvbiBmb290IGFuZCB0YWtlIHRoZSBDaGVtaW4gZGUgTWVudG9uLiBBbiBvbGl2ZSB0cmVlIGxlYW5zIGFnYWluc3QgdGhlIHdhbGwgYmVzaWRlIHRoZSBwYXRoLiBTZWVuIGZyb20gdGhlIHNpZGUsIGl0cyBob2xsb3dlZCwgam9pbmVkIHRydW5rcyBzaG93IGhvdyBjbG9zZWx5IHRoZSB3b29kIGZvbGxvd3MgdGhlIHN0b25lLiIsCiAgICAgICJJbiB0aGUgZWFybHkgdHdlbnRpZXRoIGNlbnR1cnksIHRoZSB0cmVlIHdhcyBnb2luZyB0byBiZSBmZWxsZWQuIEdhYnJpZWwgSGFub3RhdXgsIHdobyBsaXZlZCBpbiBSb3F1ZWJydW5lLUNhcC1NYXJ0aW4sIGJvdWdodCB0aGUgcGxvdCB0byBzYXZlIGl0LiBUaGUgdG93biBoYXMgY2FyZWQgZm9yIHRoZSBvbGl2ZSB0cmVlIGV2ZXIgc2luY2UuIiwKICAgICAgIldoZW4geW91IGxpdmUgaW4gdGhlIHZpbGxhZ2UsIHRoZXJl4oCZcyB0aW1lIGZvciB0aGUgd2FsayBldmVuIG9uIGEgcXVpZXQgYWZ0ZXJub29uLiBZb3UgY2FuIHNob3cgaXQgdG8gc29tZW9uZSBvbiB0aGVpciBmaXJzdCB2aXNpdCBvciBwYXNzIGJ5IG9uIHlvdXIgb3duIGJlZm9yZSBoZWFkaW5nIGhvbWUsIHRvIHNlZSB0aGUgc2FtZSB0cnVuayBpbiBhIGRpZmZlcmVudCBsaWdodC4iCiAgICBdCiAgfSwKICAiaW1hZ2VDcmVkaXQiOiB7CiAgICAiYXV0aG9yIjogIlRhbmdvcGFzbyIsCiAgICAic291cmNlVXJsIjogImh0dHBzOi8vY29tbW9ucy53aWtpbWVkaWEub3JnL3dpa2kvRmlsZTpPbGl2aWVyX2RlX1JvcXVlYnJ1bmVfQ2FwLU1hcnRpbi5qcGciLAogICAgImxpY2Vuc2VVcmwiOiAiaHR0cHM6Ly9jb21tb25zLndpa2ltZWRpYS5vcmcvd2lraS9GaWxlOk9saXZpZXJfZGVfUm9xdWVicnVuZV9DYXAtTWFydGluLmpwZyNMaWNlbnNpbmciLAogICAgImxpY2Vuc2UiOiAiRG9tYWluZSBwdWJsaWMgLyBQdWJsaWMgZG9tYWluIgogIH0KfQo=
+{
+  "slug": "2026-12-13-roquebrune-vieil-olivier",
+  "publishedAt": "2026-12-13",
+  "source": "Côte d’Azur Agency",
+  "linkedinUrl": "",
+  "image": "/news/2026-12-13-roquebrune-vieil-olivier.jpg",
+  "imageLayout": "contain",
+  "imageWidth": 750,
+  "imageHeight": 1000,
+  "sources": [
+    {
+      "url": "https://www.menton-riviera-merveilles.fr/offres/olivier-millenaire-roquebrune-cap-martin-fr-3110256/",
+      "label": {
+        "fr": "Office de tourisme Menton, Riviera & Merveilles, 18 avril 2024",
+        "en": "Menton, Riviera & Merveilles tourist office, 18 April 2024"
+      }
+    },
+    {
+      "url": "https://www.roquebrune-cap-martin.fr/epublications/16104-site-officiel.htm?download=5351#page=11",
+      "label": {
+        "fr": "Ville de Roquebrune-Cap-Martin, guide de découverte",
+        "en": "Town of Roquebrune-Cap-Martin, visitor guide"
+      }
+    }
+  ],
+  "fr": {
+    "title": "À Roquebrune, le détour par le vieil olivier",
+    "excerpt": "En quittant les ruelles de Roquebrune-Village à pied, on prend le chemin de Menton.",
+    "imageAlt": "L’olivier au bord du chemin de Menton, photographié en avril 2015.",
+    "imageCaption": "L’olivier au bord du chemin de Menton, photographié en avril 2015.",
+    "content": [
+      "En quittant les ruelles de Roquebrune-Village à pied, on prend le chemin de Menton. Au bord du chemin, un olivier s’appuie contre le mur. Ses troncs soudés et creusés invitent à s’arrêter un instant. De profil, on voit comment le bois épouse la pierre.",
+      "Au début du XXe siècle, l’arbre était menacé d’abattage. Gabriel Hanotaux, qui résidait à Roquebrune-Cap-Martin, a acheté la parcelle pour le sauver. La commune prend depuis soin de l’olivier.",
+      "Quand on vit au village, la promenade tient dans un bout d’après-midi. On peut y emmener quelqu’un qui vient pour la première fois, ou y passer seul avant de rentrer, pour regarder ce même tronc sous une autre lumière."
+    ]
+  },
+  "en": {
+    "title": "A detour past Roquebrune’s old olive tree",
+    "excerpt": "Leave the lanes of Roquebrune’s old village on foot and take the Chemin de Menton.",
+    "imageAlt": "The olive tree beside the Chemin de Menton, photographed in April 2015.",
+    "imageCaption": "The olive tree beside the Chemin de Menton, photographed in April 2015.",
+    "content": [
+      "Leave the lanes of Roquebrune’s old village on foot and take the Chemin de Menton. An olive tree leans against the wall beside the path. Seen from the side, its hollowed, joined trunks show how closely the wood follows the stone.",
+      "In the early twentieth century, the tree was going to be felled. Gabriel Hanotaux, who lived in Roquebrune-Cap-Martin, bought the plot to save it. The town has cared for the olive tree ever since.",
+      "When you live in the village, there’s time for the walk even on a quiet afternoon. You can show it to someone on their first visit or pass by on your own before heading home, to see the same trunk in a different light."
+    ]
+  },
+  "imageCredit": {
+    "author": "Tangopaso",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olivier_de_Roquebrune_Cap-Martin.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Olivier_de_Roquebrune_Cap-Martin.jpg#Licensing",
+    "license": "Domaine public / Public domain"
+  }
+}
