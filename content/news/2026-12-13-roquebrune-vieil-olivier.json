@@ -1,0 +1,54 @@
+{
+  "slug": "2026-12-13-roquebrune-vieil-olivier",
+  "publishedAt": "2026-12-13",
+  "source": "Côte d’Azur Agency",
+  "linkedinUrl": "",
+  "image": "/news/2026-12-13-roquebrune-vieil-olivier.jpg",
+  "imageLayout": "contain",
+  "imageWidth": 750,
+  "imageHeight": 1000,
+  "sources": [
+    {
+      "url": "https://www.menton-riviera-merveilles.fr/offres/olivier-millenaire-roquebrune-cap-martin-fr-3110256/",
+      "label": {
+        "fr": "Office de tourisme Menton, Riviera & Merveilles, 18 avril 2024",
+        "en": "Menton, Riviera & Merveilles tourist office, 18 April 2024"
+      }
+    },
+    {
+      "url": "https://www.roquebrune-cap-martin.fr/epublications/16104-site-officiel.htm?download=5351#page=11",
+      "label": {
+        "fr": "Ville de Roquebrune-Cap-Martin, guide de découverte",
+        "en": "Town of Roquebrune-Cap-Martin, visitor guide"
+      }
+    }
+  ],
+  "fr": {
+    "title": "À Roquebrune, le détour par le vieil olivier",
+    "excerpt": "En quittant les ruelles de Roquebrune-Village à pied, on prend le chemin de Menton.",
+    "imageAlt": "L’olivier au bord du chemin de Menton, photographié en avril 2015.",
+    "imageCaption": "L’olivier au bord du chemin de Menton, photographié en avril 2015.",
+    "content": [
+      "En quittant les ruelles de Roquebrune-Village à pied, on prend le chemin de Menton. Au bord du chemin, un olivier s’appuie contre le mur. Ses troncs soudés et creusés invitent à s’arrêter un instant. De profil, on voit comment le bois épouse la pierre.",
+      "Au début du XXe siècle, l’arbre était menacé d’abattage. Gabriel Hanotaux, qui résidait à Roquebrune-Cap-Martin, a acheté la parcelle pour le sauver. La commune prend depuis soin de l’olivier.",
+      "Quand on vit au village, la promenade tient dans un bout d’après-midi. On peut y emmener quelqu’un qui vient pour la première fois, ou y passer seul avant de rentrer, pour regarder ce même tronc sous une autre lumière."
+    ]
+  },
+  "en": {
+    "title": "A detour past Roquebrune’s old olive tree",
+    "excerpt": "Leave the lanes of Roquebrune’s old village on foot and take the Chemin de Menton.",
+    "imageAlt": "The olive tree beside the Chemin de Menton, photographed in April 2015.",
+    "imageCaption": "The olive tree beside the Chemin de Menton, photographed in April 2015.",
+    "content": [
+      "Leave the lanes of Roquebrune’s old village on foot and take the Chemin de Menton. An olive tree leans against the wall beside the path. Seen from the side, its hollowed, joined trunks show how closely the wood follows the stone.",
+      "In the early twentieth century, the tree was going to be felled. Gabriel Hanotaux, who lived in Roquebrune-Cap-Martin, bought the plot to save it. The town has cared for the olive tree ever since.",
+      "When you live in the village, there’s time for the walk even on a quiet afternoon. You can show it to someone on their first visit or pass by on your own before heading home, to see the same trunk in a different light."
+    ]
+  },
+  "imageCredit": {
+    "author": "Tangopaso",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olivier_de_Roquebrune_Cap-Martin.jpg",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Olivier_de_Roquebrune_Cap-Martin.jpg#Licensing",
+    "license": "Domaine public / Public domain"
+  }
+}
