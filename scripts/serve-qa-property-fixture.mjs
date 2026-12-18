@@ -11,7 +11,7 @@ try {
     const page = await browser.newPage();
     const response = await page.goto(`${origin}/${lang}/vente`, { waitUntil: 'load', timeout: 45000 });
     if (response?.status() !== 200) throw new Error(`Public catalogue ${lang} HTTP ${response?.status()}`);
-    const cards = await page.locator(`main section.grid > a[href^="/${lang}/vente/"]`).evaluateAll(links => links.map(link => {
+    const cards = await page.locator(`main section.grid > a[href^="/${lang}/vente/"], main section.grid > article > a[href^="/${lang}/vente/"]`).evaluateAll(links => links.map(link => {
       const title = link.querySelector('h2');
       const content = title?.parentElement;
       const price = content ? [...content.children].find(el => el.tagName === 'DIV' && /€/.test(el.textContent || '')) : null;

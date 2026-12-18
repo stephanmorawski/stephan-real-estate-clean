@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { isLang, getDict } from '@/lib/i18n';
 import { buildPageMetadata } from '@/lib/seo';
 import { getMandats } from '@/lib/apimo';
+import PropertyPhotos from '@/components/PropertyPhotos';
 
 function formatPrice(value, lang) {
   if (!value) return '';
@@ -113,44 +114,46 @@ export default async function VentePage({ params }) {
             const title = m.title || m.name || '';
 
             return (
-              <Link
-                key={m.slug}
-                href={href}
-                className="group flex min-h-0 flex-col overflow-hidden rounded-[18px] bg-white shadow-soft ring-1 ring-[var(--gold-light)] transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:ring-[#C6A46C]"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100 md:aspect-auto md:h-[clamp(132px,18vh,220px)]">
-                  {picture ? (
-                    <img
-                      src={picture}
-                      alt={title}
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.035]"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xs text-zinc-500">
-                      {lang === 'fr' ? 'Photo à venir' : 'Photo coming soon'}
-                    </div>
-                  )}
-                </div>
+              <article key={m.slug} className="relative min-w-0">
+                <Link
+                  href={href}
+                  className="group flex h-full min-h-0 flex-col overflow-hidden rounded-[18px] bg-white shadow-soft ring-1 ring-[var(--gold-light)] transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:ring-[#C6A46C]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100 md:aspect-auto md:h-[clamp(132px,18vh,220px)]">
+                    {picture ? (
+                      <img
+                        src={picture}
+                        alt={title}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.035]"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-xs text-zinc-500">
+                        {lang === 'fr' ? 'Photo à venir' : 'Photo coming soon'}
+                      </div>
+                    )}
+                  </div>
 
-                <div className="flex flex-1 flex-col p-3 md:p-3">
-                  {city ? (
-                    <p className="mb-1 truncate text-[9px] font-semibold uppercase tracking-[0.18em] text-[#C6A46C] md:text-[10px]">
-                      {city}
-                    </p>
-                  ) : null}
+                  <div className="flex flex-1 flex-col p-3 md:p-3">
+                    {city ? (
+                      <p className="mb-1 truncate text-[9px] font-semibold uppercase tracking-[0.18em] text-[#C6A46C] md:text-[10px]">
+                        {city}
+                      </p>
+                    ) : null}
 
-                  <h2 className="line-clamp-3 text-[14px] font-semibold leading-tight text-zinc-900 md:text-[15px]">
-                    {title}
-                  </h2>
+                    <h2 className="line-clamp-3 text-[14px] font-semibold leading-tight text-zinc-900 md:text-[15px]">
+                      {title}
+                    </h2>
 
-                  {m.price ? (
-                    <div className="mt-2 text-[11px] font-medium leading-none text-zinc-700 md:text-[11px]">
-                      {formatPrice(m.price, lang)}
-                    </div>
-                  ) : null}
-                </div>
-              </Link>
+                    {m.price ? (
+                      <div className="mt-2 text-[11px] font-medium leading-none text-zinc-700 md:text-[11px]">
+                        {formatPrice(m.price, lang)}
+                      </div>
+                    ) : null}
+                  </div>
+                </Link>
+                {picture ? <PropertyPhotos pictures={[picture]} title={title} lang={lang} catalogue /> : null}
+              </article>
             );
           })}
         </section>

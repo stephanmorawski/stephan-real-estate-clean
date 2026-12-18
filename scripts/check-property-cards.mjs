@@ -26,7 +26,7 @@ try {
       try {
         const response = await page.goto(`${base}/${lang}/vente`, { waitUntil: 'load', timeout: 45000 });
         if (!response || response.status() !== 200) throw new Error(`Catalogue HTTP ${response?.status()}`);
-        const selector = `main section.grid > a[href^="/${lang}/vente/"]`;
+        const selector = `main section.grid > a[href^="/${lang}/vente/"], main section.grid > article > a[href^="/${lang}/vente/"]`;
         await page.locator(selector).first().waitFor({ state: 'visible', timeout: 15000 });
         const links = page.locator(selector);
         for (let i = 0; i < await links.count(); i++) {

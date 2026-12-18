@@ -103,7 +103,7 @@ try {
         const ua = await page.evaluate(() => navigator.userAgent);
         report.userAgent ||= ua;
         if (!/Edg\//.test(ua)) throw new Error('Browser is not Microsoft Edge');
-        const selector = `main section.grid > a[href^="/${lang}/vente/"]`;
+        const selector = `main section.grid > a[href^="/${lang}/vente/"], main section.grid > article > a[href^="/${lang}/vente/"]`;
         const cards = page.locator(selector);
         await cards.first().waitFor({ state: 'visible', timeout: 15000 });
         for (let i = 0; i < await cards.count(); i++) {

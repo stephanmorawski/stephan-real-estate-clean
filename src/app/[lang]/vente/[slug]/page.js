@@ -4,6 +4,7 @@ import { isLang } from '@/lib/i18n';
 import { buildPageMetadata, truncateText } from '@/lib/seo';
 import { getMandatBySlug, getMandats } from '@/lib/apimo';
 import { headers } from 'next/headers';
+import PropertyPhotos from '@/components/PropertyPhotos';
 
 function formatPrice(value, lang) {
   if (!value) return '';
@@ -158,39 +159,13 @@ export default async function VenteDetailPage({ params }) {
   if (!mandat) notFound();
 
   const pictures = Array.isArray(mandat.pictures) ? mandat.pictures.filter(Boolean) : [];
-  const mainPicture = pictures[0] || null;
-  const extraPictures = pictures.slice(1);
 
   return (
     <main className="container py-8 md:py-12 lg:py-16">
       <SaleJsonLd mandat={mandat} lang={lang} />
 
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-start lg:gap-8">
-        <div className="space-y-6">
-          <div className="overflow-hidden rounded-[28px] bg-zinc-100">
-            <div className="aspect-[16/10]">
-              {mainPicture ? (
-                <img src={mainPicture} alt={mandat.title} className="h-full w-full object-cover" />
-              ) : null}
-            </div>
-          </div>
-
-          {extraPictures.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {extraPictures.map((picture, index) => (
-                <div key={`${picture}-${index}`} className="overflow-hidden rounded-[24px] bg-zinc-100">
-                  <div className="aspect-[4/3]">
-                    <img
-                      src={picture}
-                      alt={`${mandat.title} ${index + 2}`}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </div>
+        <PropertyPhotos pictures={pictures} title={mandat.title} lang={lang} />
 
         <div className="min-w-0 rounded-[28px] bg-white p-6 shadow-soft ring-1 ring-[var(--gold-light)] sm:p-8 lg:p-10">
           <h1 className="break-words text-[26px] font-light leading-[1.15] tracking-[-0.025em] text-zinc-900 sm:text-[30px] lg:text-[36px]">

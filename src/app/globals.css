@@ -126,3 +126,7 @@ body:has(.home-page) > header nav a { white-space:nowrap; }
  .home-hero-content { padding-top:310px; }
  body:has(.home-page) .home-footer-contact { overflow-wrap:anywhere; }
 }
+
+html:has(.property-photo-viewer[open]) {
+  overflow: hidden;
+}
