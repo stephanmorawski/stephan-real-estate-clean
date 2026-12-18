@@ -19,15 +19,12 @@ function formatPrice(value, lang) {
   }
 }
 
-function getMainPicture(mandat) {
-  if (Array.isArray(mandat?.pictures) && mandat.pictures[0]) {
-    return mandat.pictures[0];
-  }
+function getPropertyPictures(mandat) {
+  const pictures = Array.isArray(mandat?.pictures) ? mandat.pictures.filter(Boolean) : [];
+  if (pictures.length) return pictures;
 
-  if (mandat?.picture) return mandat.picture;
-  if (mandat?.image) return mandat.image;
-
-  return '';
+  const fallback = mandat?.picture || mandat?.image;
+  return fallback ? [fallback] : [];
 }
 
 function getCityLabel(mandat) {
@@ -109,7 +106,8 @@ export default async function VentePage({ params }) {
         <section className={`grid flex-1 auto-rows-auto gap-3 overflow-visible md:flex-none ${gridClass}`}>
           {visibleMandats.map((m) => {
             const href = `/${lang}/vente/${m.slug}`;
-            const picture = getMainPicture(m);
+            const pictures = getPropertyPictures(m);
+            const picture = pictures[0];
             const city = getCityLabel(m);
             const title = m.title || m.name || '';
 
@@ -152,7 +150,7 @@ export default async function VentePage({ params }) {
                     ) : null}
                   </div>
                 </Link>
-                {picture ? <PropertyPhotos pictures={[picture]} title={title} lang={lang} catalogue /> : null}
+                {picture ? <PropertyPhotos pictures={pictures} title={title} lang={lang} catalogue /> : null}
               </article>
             );
           })}

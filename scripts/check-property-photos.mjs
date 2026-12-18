@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 const base = new URL(process.env.SITE_URL || 'http://127.0.0.1:4275');
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {});
 try {
-  for (const [lang, width, height, touch] of [['fr', 1440, 900, false], ['en', 390, 844, true]]) {
+  for (const [lang, width, height, touch] of [['fr', 1440, 900, false], ['fr', 390, 844, true], ['en', 1440, 900, false], ['en', 390, 844, true]]) {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
     try {
       const page = await context.newPage();
@@ -43,7 +43,22 @@ try {
       let dialog = await launch(cover);
       assert.equal(page.url(), catalogue.href, 'Enlarging a catalogue cover does not navigate away');
       assert.equal(await dialog.locator('img').getAttribute('src'), coverSrc);
-      assert.equal(await dialog.getByRole('button', { name: next }).count(), 0, 'Single photo has no navigation');
+      const position = dialog.locator('[aria-live="polite"]');
+      const count = Number((await position.innerText()).split('/')[1]);
+      assert.ok(count >= 1);
+      const catalogueSources = [coverSrc];
+      const nextButton = dialog.getByRole('button', { name: next });
+      if (count > 1) {
+        for (let i = 1; i < count; i++) {
+          await nextButton.click();
+          assert.equal((await position.innerText()).trim(), `${i + 1} / ${count}`);
+          catalogueSources.push(await dialog.locator('img').getAttribute('src'));
+        }
+        await nextButton.click();
+        assert.equal(await dialog.locator('img').getAttribute('src'), coverSrc, 'Last photo wraps to the first');
+      } else {
+        assert.equal(await nextButton.count(), 0, 'Single photo has no navigation');
+      }
       await dialog.getByRole('button', { name: close }).click();
       await page.locator('dialog[open]').waitFor({ state: 'hidden' });
       await cover.evaluate(el => { if (el !== document.activeElement) throw new Error('Focus not restored to cover'); });
@@ -52,7 +67,8 @@ try {
       const photos = page.getByRole('button', { name: enlarge });
       await photos.first().waitFor();
       const n = await photos.count();
-      assert.ok(n >= 1);
+      assert.equal(n, count, 'Catalogue offers the full detail gallery');
+      assert.deepEqual(await photos.locator('img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src'))), catalogueSources, 'Catalogue and detail use the same photos in the same order');
       const index = n > 1 ? 1 : 0;
       const thumb = photos.nth(index);
       const expectedPhoto = await thumb.locator('img').getAttribute('src');
