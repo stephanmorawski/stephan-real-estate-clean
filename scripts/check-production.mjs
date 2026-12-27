@@ -66,6 +66,33 @@ function brandIssues({
   return out;
 }
 
+function editorialPhotoIssue(image, preserveNaturalRatio) {
+  const { objectFit, renderedWidth, renderedHeight, parentWidth, parentHeight, naturalWidth, naturalHeight } = image;
+  if (Math.abs(parentWidth - renderedWidth) > 3 || Math.abs(parentHeight - renderedHeight) > 3) {
+    return 'news photo does not fill card media cell';
+  }
+
+  if (preserveNaturalRatio) {
+    const expectedHeight = renderedWidth * naturalHeight / naturalWidth;
+    if (!['fill', 'contain'].includes(objectFit) || Math.abs(expectedHeight - renderedHeight) > 3) {
+      return 'whole-image news card crops or distorts photo';
+    }
+  } else if (objectFit !== 'cover') {
+    return 'news photo does not fill card media cell';
+  }
+
+  return null;
+}
+
+const wholePhotoMetrics = {
+  objectFit: 'fill', renderedWidth: 320, renderedHeight: 480,
+  parentWidth: 320, parentHeight: 480, naturalWidth: 1200, naturalHeight: 1800,
+};
+assert.equal(editorialPhotoIssue(wholePhotoMetrics, true), null);
+assert.equal(editorialPhotoIssue(wholePhotoMetrics, false), 'news photo does not fill card media cell');
+assert.equal(editorialPhotoIssue({ ...wholePhotoMetrics, parentHeight: 500 }, true), 'news photo does not fill card media cell');
+assert.equal(editorialPhotoIssue({ ...wholePhotoMetrics, renderedHeight: 320, parentHeight: 320 }, true), 'whole-image news card crops or distorts photo');
+
 // The CAA financing partnership banner is artwork, not editorial photography.
 assert.equal(isEditorialPhoto('/news/partenariat-financement-2026-10-17-fr.png'), false);
 assert.equal(isEditorialPhoto('/news/partenariat-financement-2026-10-17-en.png'), false);
@@ -211,6 +238,17 @@ if (fs.existsSync(newsDir)) {
     }
   }
 }
+
+// The content explicitly opts in to whole-image cards. The index deliberately
+// uses cover for these three stories, including the separately tested Biot panorama.
+const coverCardSlugs = new Set([
+  '2026-11-11-antibes-garoupe-plage-publique',
+  '2026-11-23-valbonne-noel-maison-famille',
+  '2026-11-25-biot-domaine-des-clausonnes',
+]);
+const wholePhotoCardSlugs = new Set(articles
+  .filter(({ slug, data }) => data.imageLayout === 'contain' && !coverCardSlugs.has(slug))
+  .map(({ slug }) => slug));
 
 // Every published FR/EN article must be reachable and contain the expected localized title.
 for (const { slug, data } of articles) {
@@ -376,15 +414,17 @@ for (const [device, viewport] of Object.entries({
       const evaluated = await page.evaluate(() => {
         const strings = [];
         const images = [];
-        // Desktop editorial cards must retain the shared 320px media column.
-        // A special layout for one story is a production regression.
+        // Standard desktop cards have a 320px media column. The approved Biot
+        // panorama is checked independently at eight widths in both languages.
         if (innerWidth >= 768 && /\/(fr|en)\/actualites$/.test(location.pathname)) {
           for (const card of document.querySelectorAll('article.card-luxe')) {
             const mediaCell = card.querySelector('.grid > div:first-child');
             const mediaImage = mediaCell?.querySelector('img');
             if (!mediaCell || !mediaImage) continue;
+            const isBiotPanorama = mediaImage.getAttribute('src') === '/news/villa-biot-01-villa-piscine.jpg' &&
+              card.querySelector('a[href$="/actualites/2026-11-25-biot-domaine-des-clausonnes"]');
             const width = mediaCell.getBoundingClientRect().width;
-            if (Math.abs(width - 320) > 3) {
+            if (!isBiotPanorama && Math.abs(width - 320) > 3) {
               strings.push(`inconsistent news card media width: ${Math.round(width)}px (expected 320px)`);
             }
             if (/2026-10-29-biot-place-des-arcades/.test(mediaImage.getAttribute('src') || '')) {
@@ -416,7 +456,10 @@ for (const [device, viewport] of Object.entries({
             naturalHeight: image.naturalHeight,
             renderedWidth: rect.width,
             renderedHeight: rect.height,
+            parentWidth: parentRect?.width || 0,
             parentHeight: parentRect?.height || 0,
+            newsCardSlug: image.closest('article.card-luxe')?.querySelector('a[href*="/actualites/"]')
+              ?.getAttribute('href')?.split('/').pop(),
             newsCardMedia: Boolean(image.closest('article.card-luxe') && image.closest('article.card-luxe')?.parentElement?.classList.contains('grid')),
             objectFit: style.objectFit,
             parentBg: parentStyle?.backgroundColor || '',
@@ -445,15 +488,11 @@ for (const [device, viewport] of Object.entries({
         if (!image.complete || image.naturalWidth === 0 || image.naturalHeight === 0) {
           failures.push(`${label}: broken image ${image.src}`);
         }
-        // Editorial photography must fill its allocated card media cell;
-        // logos and explicitly contained brand artworks are intentionally exempt.
-        if (
-          pagePath.endsWith('/actualites') &&
-          image.newsCardMedia &&
-          isEditorialPhoto(image.src) &&
-          (image.objectFit !== 'cover' || image.parentHeight - image.renderedHeight > 3)
-        ) {
-          failures.push(`${label}: news photo does not fill card media cell: ${image.src}`);
+        // Every editorial photo must fill its own cell. Whole-image cards also
+        // have to preserve the original aspect ratio; standard cards use cover.
+        if (pagePath.endsWith('/actualites') && image.newsCardMedia && isEditorialPhoto(image.src)) {
+          const issue = editorialPhotoIssue(image, wholePhotoCardSlugs.has(image.newsCardSlug));
+          if (issue) failures.push(`${label}: ${issue}: ${image.src}`);
         }
         for (const issue of brandIssues(image)) {
           failures.push(`${label}: ${issue}: ${image.src}`);
