@@ -1,0 +1,40 @@
+{
+  "slug": "2026-12-27-nice-villa-massena-jardins",
+  "publishedAt": "2026-12-27",
+  "source": "Côte d’Azur Agency",
+  "image": "/news/2026-12-27-nice-villa-massena-jardins.jpg",
+  "imageLayout": "contain",
+  "imageWidth": 1798,
+  "imageHeight": 1200,
+  "sources": [
+    {
+      "url": "https://www.nice.fr/agenda/nice-ma-ville-mes-jardins/",
+      "label": {
+        "fr": "Source de l’article",
+        "en": "Article source"
+      }
+    }
+  ],
+  "imageCredit": {
+    "author": "Jean-Pierre Dalbéra",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_mus%C3%A9e_Mass%C3%A9na_(Nice)_(5953504945).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "fr": {
+    "title": "Nice, les jardins derrière la Promenade",
+    "excerpt": "Un après-midi d’hiver, on quitte la Promenade des Anglais pour passer par le jardin de la villa Masséna.",
+    "imageAlt": "La villa Masséna et son jardin à Nice",
+    "content": [
+      "Un après-midi d’hiver, on quitte la Promenade des Anglais pour passer par le jardin de la villa Masséna. À l’intérieur, des cartes et des archives racontent comment les restanques, les jardins de villas et les potagers ont façonné Nice. En ressortant, on retrouve la mer à quelques pas. Quand on habite le quartier, cette promenade peut facilement devenir une habitude. L’exposition « Nice, ma ville, mes jardins » se tient au musée Masséna jusqu’au 28 février 2027."
+    ]
+  },
+  "en": {
+    "title": "Nice, the gardens behind the Promenade",
+    "excerpt": "On a winter afternoon, step away from the Promenade des Anglais and walk through the gardens of Villa Masséna.",
+    "imageAlt": "Villa Masséna and its garden in Nice",
+    "content": [
+      "On a winter afternoon, step away from the Promenade des Anglais and walk through the gardens of Villa Masséna. Inside, maps and archives show how terraced plots, villa gardens and kitchen gardens shaped Nice. Back outside, the sea is only a few steps away. When you live in the neighbourhood, it’s an easy walk to make part of everyday life. The exhibition Nice, ma ville, mes jardins runs at the Musée Masséna until 28 February 2027."
+    ]
+  }
+}
