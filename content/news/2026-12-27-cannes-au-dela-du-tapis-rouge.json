@@ -1,0 +1,40 @@
+{
+  "slug": "2026-12-27-cannes-au-dela-du-tapis-rouge",
+  "publishedAt": "2026-12-27",
+  "source": "Côte d’Azur Agency",
+  "image": "/news/2026-12-27-cannes-au-dela-du-tapis-rouge.jpg",
+  "imageLayout": "contain",
+  "imageWidth": 4000,
+  "imageHeight": 3000,
+  "sources": [
+    {
+      "url": "https://www.worldtravelawards.com/award-worlds-leading-festival-and-event-destination-2026",
+      "label": {
+        "fr": "Source de l’article",
+        "en": "Article source"
+      }
+    }
+  ],
+  "imageCredit": {
+    "author": "Miniwark",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Suquet_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fr": {
+    "title": "Cannes, au-delà du tapis rouge",
+    "excerpt": "Pour la cinquième année consécutive, les World Travel Awards distinguent Cannes comme meilleure destination mondiale pour les festivals et les événements.",
+    "imageAlt": "Le Suquet vu depuis le port de Cannes",
+    "content": [
+      "Pour la cinquième année consécutive, les World Travel Awards distinguent Cannes comme meilleure destination mondiale pour les festivals et les événements. Mais le Cannes qu’on s’imagine habiter se découvre aussi un matin au marché Forville, en remontant les ruelles du Suquet ou en longeant la mer quand la ville retrouve son calme."
+    ]
+  },
+  "en": {
+    "title": "Cannes, beyond the red carpet",
+    "excerpt": "For the fifth year in a row, the World Travel Awards have named Cannes the world’s leading destination for festivals and events.",
+    "imageAlt": "Le Suquet seen from the harbour in Cannes",
+    "content": [
+      "For the fifth year in a row, the World Travel Awards have named Cannes the world’s leading destination for festivals and events. But the Cannes you might imagine calling home is also the one you discover on a morning at Forville Market, walking up the narrow streets of Le Suquet, or following the seafront when the city quietens down."
+    ]
+  }
+}
