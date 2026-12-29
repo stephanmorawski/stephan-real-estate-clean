@@ -42,7 +42,9 @@ export default async function NewsPage({ params }) {
           const isBiotPanorama = item.slug === '2026-11-25-biot-domaine-des-clausonnes'
             && item.image === '/news/villa-biot-01-villa-piscine.jpg';
           const isValbonnePortrait = item.slug === '2026-11-23-valbonne-noel-maison-famille';
-          const keepImageNatural = (item.imageLayout === 'contain' && item.slug !== '2026-11-11-antibes-garoupe-plage-publique')
+          const coverCard = item.slug === '2026-11-11-antibes-garoupe-plage-publique'
+            || item.slug === '2026-12-13-saint-jean-cap-ferrat-port-illumine';
+          const keepImageNatural = (item.imageLayout === 'contain' && !coverCard)
             || item.image === '/news/partenariat-financement-2026-10-17-fr.png'
             || item.image === '/news/partenariat-financement-2026-10-17-en.png'
             || item.image === '/news/2026-10-27-maggie-google.png';
