@@ -1,0 +1,44 @@
+{
+  "slug": "2027-01-01-mouans-sartoux-parc-du-chateau",
+  "publishedAt": "2027-01-01",
+  "source": "Côte d’Azur Agency",
+  "image": "/news/2027-01-01-mouans-sartoux-parc-du-chateau.jpg",
+  "imageLayout": "contain",
+  "imageWidth": 2048,
+  "imageHeight": 1536,
+  "sources": [
+    {
+      "url": "https://randoxygene.departement06.fr/annuaire-general/parc-du-chateau-de-mouans-sartoux",
+      "label": {
+        "fr": "Département des Alpes-Maritimes — Parc du Château de Mouans-Sartoux",
+        "en": "Alpes-Maritimes Department — Château park in Mouans-Sartoux"
+      }
+    }
+  ],
+  "imageCredit": {
+    "author": "AD06PACA",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_Mouans-Sartoux.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fr": {
+    "title": "Mouans-Sartoux, un tour au parc du château",
+    "excerpt": "Depuis le village, une promenade au parc du château mène des jardins au bois, jusqu’au petit pont sur le Rougon.",
+    "imageAlt": "La façade en pierre et les tours du château de Mouans-Sartoux",
+    "imageCaption": "La façade et les tours du château, photo d’archive du 20 septembre 2021.",
+    "content": [
+      "En début d’après-midi, la rue du Château prolonge la balade dans le village. Au pied des tours, on passe près d’un pré de figuiers et d’oliviers avant de rejoindre le bois. Plus bas, un petit pont franchit le Rougon.",
+      "Le parc, aménagé par Gilles Clément et François Navarro, s’étend sur trois hectares. Le château accueille l’Espace de l’Art Concret. On peut aussi venir pour la promenade, avec une heure devant soi, et rentrer à pied. C’est le genre de détour qui devient une habitude quand on vit à Mouans-Sartoux."
+    ]
+  },
+  "en": {
+    "title": "Mouans-Sartoux: a walk through the château park",
+    "excerpt": "From the village, a walk through the château park takes you from the gardens into the woods and down to a small bridge over the Rougon.",
+    "imageAlt": "The stone façade and towers of the château in Mouans-Sartoux",
+    "imageCaption": "The château façade and towers, archive photo from 20 September 2021.",
+    "content": [
+      "In the early afternoon, Rue du Château makes a natural extension to a walk through the village. At the foot of the towers, the path passes a meadow with fig and olive trees before reaching the woods. Further down, a small bridge crosses the Rougon.",
+      "The three-hectare park was designed by Gilles Clément and François Navarro. The château houses the Espace de l’Art Concret. You can also come simply for a walk when you have an hour to spare, then head home on foot. It’s the sort of detour that can become part of life in Mouans-Sartoux."
+    ]
+  }
+}
