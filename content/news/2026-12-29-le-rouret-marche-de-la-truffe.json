@@ -1,0 +1,42 @@
+{
+  "slug": "2026-12-29-le-rouret-marche-de-la-truffe",
+  "publishedAt": "2026-12-29",
+  "source": "Côte d’Azur Agency",
+  "image": "/news/2026-12-29-le-rouret-marche-de-la-truffe.jpg",
+  "imageLayout": "contain",
+  "imageWidth": 4896,
+  "imageHeight": 3264,
+  "sources": [
+    {
+      "url": "https://www.paysdegrassetourisme.fr/marche-de-la-truffe-au-rouret-6002639/",
+      "label": {
+        "fr": "Pays de Grasse Tourisme — Marché de la truffe au Rouret",
+        "en": "Pays de Grasse Tourisme — Le Rouret truffle market"
+      }
+    }
+  ],
+  "imageCredit": {
+    "author": "Jpchevreau",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%89glise_du_Rouret_et_maison_mitoyenne.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fr": {
+    "title": "Au Rouret, du marché de la truffe à la table",
+    "excerpt": "Le dimanche 17 janvier 2027, le marché de la truffe revient au Rouret.",
+    "imageAlt": "L’église en pierre du Rouret et la maison mitoyenne",
+    "content": [
+      "Le dimanche 17 janvier 2027, le marché de la truffe revient au Rouret. Le matin, sur la place du village, on s’arrête devant les étals de produits locaux. Auprès d’un producteur, on prend le temps de demander comment choisir une truffe et avec quoi la servir.",
+      "En rentrant, il suffit parfois d’œufs et de quelques lamelles pour faire du déjeuner un souvenir du marché. C’est l’un des plaisirs de vivre près du village : descendre faire ses courses à pied, croiser des voisins et rentrer avec une idée pour la table."
+    ]
+  },
+  "en": {
+    "title": "In Le Rouret, from the truffle market to the table",
+    "excerpt": "On Sunday, 17 January 2027, the truffle market returns to Le Rouret.",
+    "imageAlt": "The stone church in Le Rouret and the adjoining house",
+    "content": [
+      "On Sunday, 17 January 2027, the truffle market returns to Le Rouret. In the morning, stalls selling local produce line the village square. Stop to speak with a grower about how to choose a truffle and what to serve it with.",
+      "Back home, a few eggs and some thin shavings can turn lunch into a reminder of the morning at the market. It’s one of the pleasures of living near the village: walking down to shop, bumping into neighbours and coming home with an idea for lunch."
+    ]
+  }
+}
